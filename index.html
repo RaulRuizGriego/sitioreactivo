@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Sitio Responsivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f7f6f2;
+            --bg-surface: #ffffff;
+            --bg-glass: rgba(255, 255, 255, 0.82);
+            --text-primary: #18231e;
+            --text-secondary: #4a5952;
+            --accent-emerald: #1b6b50;
+            --accent-emerald-dark: #134e3a;
+            --accent-sage-soft: #e6efe9;
+            --border-subtle: rgba(24, 35, 30, 0.09);
+            --shadow-soft: 0 12px 32px -8px rgba(24, 35, 30, 0.08);
+            --shadow-hover: 0 20px 40px -12px rgba(27, 107, 80, 0.18);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0.75rem;
+            z-index: 100;
+            padding: 0 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .navbar {
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 1rem 1.25rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .site-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .site-title::before {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-emerald);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.35rem;
+            width: 100%;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            background-color: var(--accent-sage-soft);
+            color: var(--accent-emerald-dark);
+        }
+
+        main {
+            padding-top: 2rem;
+            padding-bottom: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .about-section {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-emerald);
+            background-color: var(--accent-sage-soft);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
+
+        .section-heading {
+            font-family: 'Fraunces', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .about-section p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-card {
+            background: linear-gradient(145deg, var(--accent-emerald) 0%, var(--accent-emerald-dark) 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-card h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 1.15rem;
+            color: #ffffff;
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.65rem 0.95rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .contact-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: #a7f3d0;
+        }
+
+        .gallery-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .gallery-header {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .gallery-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .gallery-header p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .gallery-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .artwork-canvas {
+            width: 100%;
+            height: 220px;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .artwork-canvas svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .card-caption {
+            padding: 1.1rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-caption h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-emerald);
+            background-color: var(--accent-sage-soft);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 740px;
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+
+            .navbar {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0.95rem 1.75rem;
+                border-radius: 999px;
+            }
+
+            .nav-links {
+                width: auto;
+                justify-content: flex-end;
+                gap: 0.5rem;
+            }
+
+            .site-title {
+                font-size: 1.6rem;
+            }
+
+            .about-section,
+            .contact-card {
+                padding: 2.25rem;
+            }
+
+            .section-heading {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .artwork-canvas {
+                height: 240px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 1120px;
+            }
+
+            main {
+                padding-top: 2.75rem;
+                gap: 2.75rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1.45fr 1fr;
+                gap: 2rem;
+                align-items: stretch;
+            }
+
+            .section-heading {
+                font-size: 2.25rem;
+            }
+
+            .about-section p {
+                font-size: 1.05rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.75rem;
+            }
+
+            .artwork-canvas {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header" id="inicio">
+        <div class="container">
+            <nav class="navbar" aria-label="Navegación principal">
+                <a href="#inicio" class="site-title">Mi Sitio Responsivo</a>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="info-grid">
+            
+            <section class="about-section" id="nosotros" aria-labelledby="about-title">
+                <span class="eyebrow">Diseño Adaptativo</span>
+                <h1 class="section-heading" id="about-title">Sobre este sitio</h1>
+                <p>
+                    Esta página se adapta a teléfonos, tabletas y computadoras usando media queries con un enfoque mobile first.
+                </p>
+                <p>
+                    Los estilos base son los del teléfono, y las media queries solo agregan cambios para pantallas más grandes.
+                </p>
+            </section>
+
+            <aside class="contact-card" id="contacto" aria-labelledby="contact-title">
+                <h2 id="contact-title">Contacto</h2>
+                <ul class="contact-list">
+                    <li>
+                        <svg class="contact-icon" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span>Correo: contacto@ejemplo.com</span>
+                    </li>
+                    <li>
+                        <svg class="contact-icon" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span>Teléfono: 664 000 0000</span>
+                    </li>
+                    <li>
+                        <svg class="contact-icon" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Horario: Lun a Vie, 9:00 a 18:00</span>
+                    </li>
+                </ul>
+            </aside>
+
+        </div>
+
+        <section class="gallery-section" id="galeria" aria-labelledby="gallery-title">
+            <div class="gallery-header">
+                <h2 id="gallery-title">Galería</h2>
+                <p>Composición fluida que cambia de 1 columna en móvil a 2 en tablet y 3 en escritorio.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="gallery-card">
+                    <div class="artwork-canvas">
+                        <svg viewBox="0 0 400 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#f59e6c" />
+                                    <stop offset="55%" stop-color="#9e7682" />
+                                    <stop offset="100%" stop-color="#383e56" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#sunsetGrad)" />
+                            <circle cx="295" cy="78" r="34" fill="#fde68a" opacity="0.55" />
+                            <path d="M0 225 Q65 198 135 222 T285 215 T400 228 L400 260 L0 260 Z" fill="#262b40" opacity="0.85" />
+                            <path d="M0 240 Q95 218 195 238 T400 232 L400 260 L0 260 Z" fill="#1b1f30" />
+                        </svg>
+                    </div>
+                    <div class="card-caption">
+                        <h3>Horizonte Cálido</h3>
+                        <span class="card-tag">01 · Paisaje</span>
+                    </div>
+                </article>
+
+                <article class="gallery-card">
+                    <div class="artwork-canvas">
+                        <svg viewBox="0 0 400 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#7dd3fc" />
+                                    <stop offset="55%" stop-color="#bae6fd" />
+                                    <stop offset="100%" stop-color="#fef3c7" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#skyGrad)" />
+                            <circle cx="110" cy="82" r="42" fill="#ffffff" opacity="0.45" />
+                            <path d="M0 215 C110 190, 240 235, 400 205 L400 260 L0 260 Z" fill="#d9e8d8" opacity="0.8" />
+                            <path d="M0 235 C140 220, 270 245, 400 228 L400 260 L0 260 Z" fill="#b7d3bc" />
+                        </svg>
+                    </div>
+                    <div class="card-caption">
+                        <h3>Brisa Matinal</h3>
+                        <span class="card-tag">02 · Atmósfera</span>
+                    </div>
+                </article>
+
+                <article class="gallery-card">
+                    <div class="artwork-canvas">
+                        <svg viewBox="0 0 400 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="forestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#a7f3d0" />
+                                    <stop offset="50%" stop-color="#34d399" />
+                                    <stop offset="100%" stop-color="#065f46" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#forestGrad)" />
+                            <circle cx="310" cy="65" r="28" fill="#ecfdf5" opacity="0.5" />
+                            <path d="M0 210 Q120 175 230 215 T400 195 L400 260 L0 260 Z" fill="#064e3b" opacity="0.65" />
+                            <path d="M0 235 Q150 205 280 238 T400 225 L400 260 L0 260 Z" fill="#022c22" opacity="0.85" />
+                        </svg>
+                    </div>
+                    <div class="card-caption">
+                        <h3>Valle Esmeralda</h3>
+                        <span class="card-tag">03 · Naturaleza</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>Mi Sitio Responsivo &bull; Práctica de diseño Mobile First con Media Queries</p>
+        </div>
+    </footer>
+
+</body>
+</html>
