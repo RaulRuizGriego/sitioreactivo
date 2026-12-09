@@ -1,0 +1,262 @@
+:root {
+  --fondo: #f6f8f4;
+  --texto: #1d2a1f;
+  --superficie: #ffffff;
+  --borde: #d5ded0;
+  --acento: #2f7d3b;
+  --header-base: #1f5c2b;
+  --header-tableta: #14401e;
+  --header-texto: #ffffff;
+  --enlace: #1f6b2c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--enlace);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.titulo {
+  font-size: clamp(1.75rem, 1rem + 4vw, 3rem);
+}
+
+.header {
+  background: var(--header-base);
+  color: var(--header-texto);
+}
+
+.header__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.header__logo {
+  color: var(--header-texto);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header__boton {
+  background: transparent;
+  color: var(--header-texto);
+  border: 0.0625rem solid var(--header-texto);
+  border-radius: 0.375rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+}
+
+.nav {
+  display: none;
+}
+
+.nav--abierto {
+  display: block;
+}
+
+.nav__lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav__lista a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: var(--header-texto);
+  text-decoration: none;
+  border-top: 0.0625rem solid rgba(255, 255, 255, 0.25);
+}
+
+.nav__lista a:hover,
+.nav__lista a:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.contenido {
+  width: 100%;
+  padding: 1rem;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.columnas__secundaria {
+  background: var(--superficie);
+  border: 0.0625rem solid var(--borde);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.columnas__secundaria li {
+  padding: 0.375rem 0;
+}
+
+.galeria__rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 0.0625rem solid var(--borde);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.tarjeta__imagen {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tarjeta__cuerpo {
+  padding: 1rem;
+}
+
+.tarjeta__cuerpo p {
+  margin: 0;
+}
+
+.tarjeta__titulo {
+  font-size: 1.25rem;
+}
+
+.footer {
+  background: var(--header-base);
+  color: var(--header-texto);
+  text-align: center;
+  padding: 1.25rem 1rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .header {
+    background: var(--header-tableta);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  .header__barra {
+    padding: 0.75rem 0;
+  }
+
+  .header__boton {
+    display: none;
+  }
+
+  .nav,
+  .nav--abierto {
+    display: block;
+  }
+
+  .nav__lista {
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+
+  .nav__lista a {
+    border-top: 0;
+    padding: 0.75rem 0.875rem;
+    border-radius: 0.375rem;
+  }
+
+  .contenido {
+    padding: 1.5rem;
+  }
+
+  .galeria__rejilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    font-size: 1.125rem;
+  }
+
+  .contenido {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .columnas {
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .galeria__rejilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #101612;
+    --texto: #e8efe6;
+    --superficie: #1a231c;
+    --borde: #2d3b30;
+    --acento: #6fcf7d;
+    --header-base: #0d2a14;
+    --header-tableta: #081c0d;
+    --header-texto: #f1f7ef;
+    --enlace: #8fe09b;
+  }
+}
